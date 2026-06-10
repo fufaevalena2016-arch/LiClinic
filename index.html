@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Li Clinic | Главная - косметология в оттенках капучино</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="Assets/icon.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F9F3E7;
+            font-family: 'Inter', sans-serif;
+            color: #3E2C23;
+            line-height: 1.5;
+        }
+
+        :root {
+            --capu-cream: #FDF8F0;
+            --capu-light: #EBDDC8;
+            --capu-milk: #DBC7AC;
+            --capu-caramel: #C2A07E;
+            --capu-espresso: #5E3A2E;
+            --capu-dark: #3E2C23;
+            --capu-gold: #B68B6B;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        header {
+            background-color: rgba(253, 248, 240, 0.95);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--capu-light);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: var(--capu-espresso);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .logo span {
+            font-weight: 300;
+            font-size: 1.5rem;
+            color: var(--capu-caramel);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            color: var(--capu-dark);
+            transition: 0.2s;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            border-bottom-color: var(--capu-caramel);
+            color: #A5714B;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--capu-caramel);
+            color: white;
+            font-weight: 500;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: 0.25s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .btn:hover {
+            background-color: #9F6E4C;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -10px rgba(94, 58, 46, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--capu-caramel);
+            color: var(--capu-espresso);
+        }
+
+        .btn-outline:hover {
+            background: var(--capu-caramel);
+            color: white;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 500;
+            color: var(--capu-espresso);
+            margin-bottom: 16px;
+            letter-spacing: -0.3px;
+        }
+
+        .section-sub {
+            font-size: 1.1rem;
+            color: #6F4F3A;
+            margin-bottom: 48px;
+            max-width: 680px;
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1.2;
+        }
+
+        .hero-badge {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--capu-caramel);
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--capu-espresso);
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #4F3A2C;
+            margin-bottom: 32px;
+            max-width: 540px;
+        }
+
+        .hero-image {
+            flex: 0.9;
+            background: linear-gradient(145deg, #E9DACB, #DBC7AC);
+            border-radius: 48% 52% 38% 62% / 56% 44% 56% 44%;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 25px 35px -20px rgba(0,0,0,0.1);
+        }
+
+        .hero-image svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 24px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid var(--capu-light);
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--capu-milk);
+            box-shadow: 0 20px 30px -12px rgba(94, 58, 46, 0.08);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            background-color: #EBDFD2;
+            margin-top: 40px;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #5C4033;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            margin-bottom: 16px;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background-color: #F2E8DE;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            color: #5E3A2E;
+            font-size: 1.3rem;
+            border: 1px solid var(--capu-milk);
+        }
+
+        .social-icon:hover {
+            background-color: var(--capu-caramel);
+            color: white;
+            transform: translateY(-2px);
+            border-color: var(--capu-caramel);
+        }
+
+        @media (max-width: 780px) {
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .container {
+                padding: 0 20px;
+            }
+            section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <a href="index.html" class="logo">Li Clinic <span>| эстетика</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Главная</a></li>
+                <li><a href="services.html">Услуги</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section style="padding-top: 40px;">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-badge">премиальная косметология</div>
+                    <h1>Гармония кожи <br>в ритме капучино</h1>
+                    <p>Li Clinic — пространство, где современные технологии встречаются с атмосферой уюта. Индивидуальный подход, премиальные препараты и авторские методики омоложения.</p>
+                    <a href="services.html" class="btn">Изучить услуги →</a>
+                </div>
+                <div class="hero-image">
+                    <svg width="280" height="240" viewBox="0 0 300 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M150 30 C190 30 230 60 240 110 C250 160 220 210 180 230 C140 250 90 240 70 200 C50 160 60 100 90 70 C110 48 130 30 150 30Z" fill="#EBDDC8" stroke="#C2A07E" stroke-width="2"/>
+                        <circle cx="150" cy="110" r="20" fill="#F9F3E7" stroke="#B68B6B" stroke-width="1.5"/>
+                        <path d="M120 170 L180 170" stroke="#A5714B" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M135 190 L165 190" stroke="#A5714B" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M85 130 L65 120" stroke="#C2A07E" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M215 130 L235 120" stroke="#C2A07E" stroke-width="2" stroke-linecap="round"/>
+                        <text x="140" y="85" font-size="12" fill="#5E3A2E" font-weight="bold">☕</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: #FCF7F0;">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Авторский протокол</h3>
+                    <p>Индивидуальные программы по типу кожи и возрасту.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔬</div>
+                    <h3>Премиальные препараты</h3>
+                    <p>Только сертифицированные бренды: Botox, Xeomin, Mesopharm, Belotero и др.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛋️</div>
+                    <h3>Атмосфера спа-ухода</h3>
+                    <p>Аромакапучино, уютные кабинеты, деликатное отношение.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👩‍⚕️</div>
+                    <h3>Квалифицированные специалисты</h3>
+                    <p>Прием ведут квалифицированные врачи-косметологи.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div style="background: linear-gradient(120deg, #F3EAE0, #FEF9F2); border-radius: 48px; padding: 48px 36px; text-align: center;">
+                <h2 class="section-title">Подарите коже сияние</h2>
+                <p style="font-size:1.1rem; max-width:600px; margin:0 auto 32px;">Запишитесь на комплексную диагностику кожи со скидкой 20% — знакомство с клиникой</p>
+                <a href="contacts.html" class="btn">Записаться сейчас</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-social">
+        <a href="#" class="social-icon" style="font-size:1.2rem; text-decoration: none;">📱 VK</a>
+        <a href="#" class="social-icon" style="font-size:1.2rem; text-decoration: none;">✈️ TG</a>
+        <a href="#" class="social-icon" style="font-size:1.2rem; text-decoration: none;">𝕄 MAX</a>
+    </div>
+    <div class="container">
+        <p>© 2026 Li Clinic — косметологическая клиника в оттенках капучино.</p>
+        <p style="margin-top: 8px;">Лицензия ЛО-77-01-123456 | Забота о вашей красоте с теплом и уютом</p>
+    </div>
+</footer>
+
+<script>
+    // Обработчики для соцсетей
+    document.querySelectorAll('.social-icon').forEach(icon => {
+        icon.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('🌐 Мы в соцсетях! Здесь будут ссылки на наши официальные сообщества.');
+        });
+    });
+</script>
+
+</body>
+</html>

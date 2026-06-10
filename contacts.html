@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Li Clinic | Контакты и запись</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="Assets/icon.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F9F3E7;
+            font-family: 'Inter', sans-serif;
+            color: #3E2C23;
+            line-height: 1.5;
+        }
+
+        :root {
+            --capu-cream: #FDF8F0;
+            --capu-light: #EBDDC8;
+            --capu-milk: #DBC7AC;
+            --capu-caramel: #C2A07E;
+            --capu-espresso: #5E3A2E;
+            --capu-dark: #3E2C23;
+            --capu-gold: #B68B6B;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        header {
+            background-color: rgba(253, 248, 240, 0.95);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--capu-light);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: var(--capu-espresso);
+            text-decoration: none;
+        }
+
+        .logo span {
+            font-weight: 300;
+            font-size: 1.5rem;
+            color: var(--capu-caramel);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            color: var(--capu-dark);
+            transition: 0.2s;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            border-bottom-color: var(--capu-caramel);
+            color: #A5714B;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--capu-caramel);
+            color: white;
+            font-weight: 500;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: 0.25s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            background-color: #9F6E4C;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 500;
+            color: var(--capu-espresso);
+            margin-bottom: 16px;
+        }
+
+        .contacts-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            background: #FFFBF5;
+            border-radius: 48px;
+            padding: 48px 40px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.02);
+            border: 1px solid #E5D5C2;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .info-line {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 28px 0;
+            font-size: 1.05rem;
+        }
+
+        .info-icon {
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 32px;
+            border: 1px solid var(--capu-light);
+            background: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--capu-caramel);
+            box-shadow: 0 0 0 3px rgba(194, 160, 126, 0.2);
+        }
+
+        footer {
+            background-color: #EBDFD2;
+            margin-top: 40px;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #5C4033;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            margin-bottom: 16px;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background-color: #F2E8DE;
+            border-radius: 50%;
+            text-decoration: none;
+            color: #5E3A2E;
+            font-size: 1.3rem;
+            border: 1px solid var(--capu-milk);
+        }
+
+        .social-icon:hover {
+            background-color: var(--capu-caramel);
+            color: white;
+        }
+
+        @media (max-width: 780px) {
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .container {
+                padding: 0 20px;
+            }
+            section {
+                padding: 50px 0;
+            }
+            .contacts-wrapper {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <a href="index.html" class="logo">Li Clinic <span>| эстетика</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="services.html">Услуги</a></li>
+                <li><a href="contacts.html" class="active">Контакты</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section>
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <div class="contacts-wrapper">
+                <div class="contact-info">
+                    <div class="info-line">
+                        <div class="info-icon">📍</div>
+                        <div>г. Воронеж, ул. Плехановская, д. 28, БЦ «Капучино Хаус», 3 этаж</div>
+                    </div>
+                    <div class="info-line">
+                        <div class="info-icon">📞</div>
+                        <div>+7 (950) 777-88-44</div>
+                    </div>
+                    <div class="info-line">
+                        <div class="info-icon">✉️</div>
+                        <div>medic@li-clinic.ru</div>
+                    </div>
+                    <div class="info-line">
+                        <div class="info-icon">🕒</div>
+                        <div>Ежедневно: 10:00 – 21:00</div>
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <span style="background: #EBDDC8; padding: 8px 20px; border-radius: 60px; font-size:0.85rem;">🚗 парковка для гостей</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 style="font-family: 'Cormorant Garamond'; font-size: 1.8rem; margin-bottom: 16px;">Форма записи</h3>
+                    <form id="callbackForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Ваше имя" id="nameInput" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Телефон или Telegram" id="phoneInput" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="3" placeholder="Пожелания / услуга" id="msgInput"></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width:100%;">Отправить заявку</button>
+                        <p style="font-size: 0.75rem; margin-top: 12px;">Нажимая на кнопку, вы соглашаетесь с политикой обработки данных</p>
+                    </form>
+                    <div id="formStatus" style="margin-top: 16px; font-size:0.9rem; color:#8B694C;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div style="background:#FFF9F2; border-radius: 40px; padding: 32px; text-align:center;">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2696.123456789!2d39.200000!3d51.660000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x413b2b6c5b6c5b6c%3A0x123456789abcdef!2z0YPQuy4g0J_Qu9C10YXQsNC90L7QstGB0LrQsNGPLCAyOCwg0JLQvtGA0L7QvdC10LY!5e0!3m2!1sru!2sru!4v1700000000000!5m2!1sru!2sru" 
+                    width="100%" 
+                    height="300" 
+                    style="border:0; border-radius: 28px;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-social">
+        <a href="#" class="social-icon" style="font-size:1.2rem; text-decoration: none;">📱 VK</a>
+        <a href="#" class="social-icon" style="font-size:1.2rem; text-decoration: none;">✈️ TG</a>
+        <a href="#" class="social-icon" style="font-size:1.2rem; text-decoration: none;">𝕄 MAX</a>
+    </div>
+    <div class="container">
+        <p>© 2026 Li Clinic — косметологическая клиника в оттенках капучино.</p>
+        <p style="margin-top: 8px;">Лицензия ЛО-77-01-123456 | Забота о вашей красоте с теплом и уютом</p>
+    </div>
+</footer>
+
+<script>
+    // Обработчики соцсетей
+    document.querySelectorAll('.social-icon').forEach(icon => {
+        icon.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('🌐 Мы в соцсетях! Здесь будут ссылки на наши официальные сообщества.');
+        });
+    });
+
+    // Обработчик формы
+    const form = document.getElementById('callbackForm');
+    const statusDiv = document.getElementById('formStatus');
+
+    if (form && statusDiv) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('nameInput')?.value.trim() || '';
+            const phone = document.getElementById('phoneInput')?.value.trim() || '';
+
+            if (!name || !phone) {
+                statusDiv.innerHTML = '❌ Пожалуйста, укажите имя и телефон для связи';
+                return;
+            }
+
+            statusDiv.innerHTML = '☕ Спасибо! Наш администратор свяжется с вами в ближайшее время.';
+            statusDiv.style.color = '#9F6E4C';
+            form.reset();
+
+            setTimeout(() => {
+                statusDiv.innerHTML = '';
+            }, 5000);
+        });
+    }
+</script>
+
+</body>
+</html>
